@@ -29,12 +29,18 @@ final class Teleports implements Listener {
         int delay = plugin.getConfig().getInt("delay-seconds", 5);
         if (delay <= 0 || p.hasPermission("revonspwan.bypass")) { go(p); return; }
         int[] left = {delay};
-        BukkitTask task = plugin.getServer().getScheduler().runTaskTimer(plugin, t -> {
-            if (!p.isOnline()) { t.cancel(); pending.remove(p.getUniqueId()); return; }
-            if (left[0] <= 0) { t.cancel(); pending.remove(p.getUniqueId()); go(p); return; }
+        UUID id = p.getUniqueId();
+        BukkitTask task = plugin.getServer().getScheduler().runTaskTimer(plugin, () -> {
+            if (!p.isOnline()) { stop(id); return; }
+            if (left[0] <= 0) { stop(id); go(p); return; }
             tick(p, delay, left[0]--);
         }, 0L, 20L);
-        pending.put(p.getUniqueId(), task);
+        pending.put(id, task);
+    }
+
+    private void stop(UUID id) {
+        BukkitTask t = pending.remove(id);
+        if (t != null) t.cancel();
     }
 
     private void tick(Player p, int delay, int remaining) {
