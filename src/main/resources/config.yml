@@ -1,0 +1,15 @@
+# مدة الانتظار بالثواني قبل النقل عند كتابة /spwan
+delay-seconds: 5
+cancel-on-move: true
+cancel-on-damage: true
+# يظهر حقوق RevonMC / HUMAN فوق الهوت بار اثناء العد
+show-credits: true
+# الرسبون عند الموت
+respawn-on-death: true
+# اذا true: السرير او الانكر يتغلب على السبون
+respect-bed: false
+# النقل عند دخول السيرفر: always | first | off
+teleport-on-join: always
+# صوت الـ XP: يبدأ من pitch-start ويزيد pitch-step كل ثانية
+pitch-start: 0.5
+pitch-step: 0.15

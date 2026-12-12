@@ -1,0 +1,16 @@
+name: RevonSpwan
+version: 1.0.0
+main: me.revon.spwan.RevonSpwan
+api-version: '1.21'
+authors: [RevonMC, HUMAN]
+commands:
+  setspwan:
+    description: Set the Revon spawn point
+    permission: revonspwan.admin
+  spwan:
+    description: Teleport to the Revon spawn
+    permission: revonspwan.use
+permissions:
+  revonspwan.use: { default: true }
+  revonspwan.admin: { default: op }
+  revonspwan.bypass: { default: op, description: Teleport without waiting }
